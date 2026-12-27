@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tic-Tac-Toe | DIT Project</title>
+  <meta name="description" content="Tic-Tac-Toe web game — DIT Project made by Sohail Ahmad, Ali, and Tanzel using HTML5, CSS3, and JavaScript." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span class="mark-x">X</span><span class="mark-o">O</span>
+        </div>
+        <div>
+          <h1>Tic-Tac-Toe</h1>
+          <p class="subtitle">Classic X &amp; O Game</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="soundToggle" class="icon-btn" type="button" aria-label="Toggle sound effects" title="Sound On">
+          <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle light and dark theme" title="Switch Theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="card">
+      <!-- Start / Player Setup Screen -->
+      <section id="setupScreen" class="setup-screen" aria-label="Start game setup">
+        <div class="setup-header">
+          <h2>Start New Game</h2>
+          <p>Enter player names to begin playing</p>
+        </div>
+
+        <div class="segmented" role="group" aria-label="Game mode">
+          <button type="button" class="seg-btn active" data-mode="pvp">2 Players</button>
+          <button type="button" class="seg-btn" data-mode="cpu">vs Computer</button>
+        </div>
+
+        <form id="startForm" class="setup-form">
+          <div class="input-group">
+            <label for="player1Input">
+              <span class="badge-x">X</span> Player 1 Name
+            </label>
+            <input
+              id="player1Input"
+              type="text"
+              maxlength="18"
+              placeholder="Enter Player 1 name"
+              autocomplete="off"
+            />
+          </div>
+
+          <div id="player2Group" class="input-group">
+            <label for="player2Input">
+              <span class="badge-o">O</span> Player 2 Name
+            </label>
+            <input
+              id="player2Input"
+              type="text"
+              maxlength="18"
+              placeholder="Enter Player 2 name"
+              autocomplete="off"
+            />
+          </div>
+
+          <div id="difficultyGroup" class="input-group hidden">
+            <label for="difficultySelect">Computer Difficulty</label>
+            <select id="difficultySelect">
+              <option value="easy">Easy</option>
+              <option value="medium" selected>Medium</option>
+              <option value="hard">Unbeatable</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-start">Start Game</button>
+        </form>
+      </section>
+
+      <!-- Active Game Screen -->
+      <section id="gameScreen" class="game-screen hidden" aria-label="Tic-Tac-Toe game">
+        <!-- Scoreboard -->
+        <section class="scoreboard" aria-label="Scoreboard">
+          <div class="score-tile score-x" id="tileX">
+            <span class="score-label" id="labelX">Player 1 (X)</span>
+            <strong class="score-value" id="scoreX">0</strong>
+          </div>
+          <div class="score-tile score-draw">
+            <span class="score-label">Draws</span>
+            <strong class="score-value" id="scoreDraw">0</strong>
+          </div>
+          <div class="score-tile score-o" id="tileO">
+            <span class="score-label" id="labelO">Player 2 (O)</span>
+            <strong class="score-value" id="scoreO">0</strong>
+          </div>
+        </section>
+
+        <!-- Status Banner -->
+        <div class="status-bar" role="status" aria-live="polite">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">Player 1's turn (X)</span>
+        </div>
+
+        <!-- Game Board -->
+        <section class="board-wrap" aria-label="Tic-Tac-Toe board">
+          <div id="board" class="board" role="grid" aria-label="3 by 3 Tic-Tac-Toe grid">
+            <button class="cell" type="button" data-index="0" aria-label="Row 1, Column 1"></button>
+            <button class="cell" type="button" data-index="1" aria-label="Row 1, Column 2"></button>
+            <button class="cell" type="button" data-index="2" aria-label="Row 1, Column 3"></button>
+            <button class="cell" type="button" data-index="3" aria-label="Row 2, Column 1"></button>
+            <button class="cell" type="button" data-index="4" aria-label="Row 2, Column 2"></button>
+            <button class="cell" type="button" data-index="5" aria-label="Row 2, Column 3"></button>
+            <button class="cell" type="button" data-index="6" aria-label="Row 3, Column 1"></button>
+            <button class="cell" type="button" data-index="7" aria-label="Row 3, Column 2"></button>
+            <button class="cell" type="button" data-index="8" aria-label="Row 3, Column 3"></button>
+          </div>
+
+          <!-- Animated Win Strike-Through SVG Overlay -->
+          <svg id="winOverlay" class="win-overlay" viewBox="0 0 300 300" aria-hidden="true">
+            <line id="winLine" x1="0" y1="0" x2="0" y2="0" stroke-width="10" stroke-linecap="round" />
+          </svg>
+        </section>
+
+        <!-- Action Buttons -->
+        <section class="actions">
+          <button id="newRoundBtn" class="btn btn-primary" type="button">New Round</button>
+          <button id="changePlayersBtn" class="btn btn-ghost" type="button">Change Players</button>
+        </section>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p><strong>DIT Project</strong> — Made by Sohail Ahmad, Ali &amp; Tanzel</p>
+    </footer>
+  </div>
+
+  <!-- Winner Pop-Up Modal -->
+  <div id="winnerModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div id="modalBadge" class="modal-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+          <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+          <path d="M4 22h16"></path>
+          <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+          <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+          <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+        </svg>
+      </div>
+      <p id="modalLabel" class="modal-label">Congratulations</p>
+      <h2 id="modalTitle" class="modal-title">Player 1 is the Winner!</h2>
+      <p id="modalSub" class="modal-sub">Played as X</p>
+
+      <div class="modal-actions">
+        <button id="modalPlayAgainBtn" class="btn btn-primary" type="button">Play Again</button>
+        <button id="modalCloseBtn" class="btn btn-ghost" type="button">View Board</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
